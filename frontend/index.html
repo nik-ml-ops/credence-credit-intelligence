@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <title>Credence — Credit Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="grain"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>CREDENCE<span class="brand-sub">CREDIT INTELLIGENCE</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#assessment"><span class="nav-icon">⌁</span> New assessment <span class="nav-dot"></span></a>
+      <a class="nav-item" href="#history"><span class="nav-icon">◷</span> Assessment history</a>
+      <div class="sidebar-bottom">
+        <div class="engine-card">
+          <div class="engine-top"><span class="pulse"></span> MODEL STATUS</div>
+          <strong>Ensemble online</strong>
+          <p>5 calibrated XGBoost models</p>
+          <div class="engine-line"><span></span></div>
+          <small>API · <b id="apiStatus">Checking…</b></small>
+        </div>
+        <div class="profile"><div class="avatar">CR</div><div><b>Risk analyst</b><small>Local workspace</small></div><span class="profile-menu">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <b>New assessment</b></div>
+        <div class="top-actions"><span class="live-pill"><span class="pulse"></span> LIVE MODEL</span><span class="top-date" id="todayLabel"></span></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> DECISION INTELLIGENCE / 01</div>
+          <h1>See the risk.<br><em>Understand the</em> why.</h1>
+          <p>Evaluate a loan application with your five-model credit risk ensemble. Get a calibrated default probability and a clear decision signal.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+          <div class="orbit-core"><span>CR</span><small>AI</small></div>
+          <div class="orbit-node node-a"></div><div class="orbit-node node-b"></div><div class="orbit-node node-c"></div>
+        </div>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-head"><span>SESSION ASSESSMENTS</span><span class="metric-symbol">↗</span></div>
+          <div class="metric-value" id="totalCount">0</div><div class="metric-foot">Predictions made in this browser</div>
+          <div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>HIGH-RISK SIGNALS</span><span class="metric-symbol risk-symbol">!</span></div>
+          <div class="metric-value" id="highCount">0</div><div class="metric-foot">Predicted high risk in this session</div>
+          <div class="metric-progress"><span id="highProgress"></span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>MODEL ARCHITECTURE</span><span class="metric-symbol">✳</span></div>
+          <div class="metric-value">05 <small>models</small></div><div class="metric-foot">Calibrated XGBoost ensemble</div>
+          <div class="model-stack"><span>XGB 01</span><span>XGB 02</span><span>XGB 03</span><span>XGB 04</span><span>XGB 05</span></div>
+        </article>
+      </section>
+
+      <section class="workspace-grid" id="assessment">
+        <article class="panel form-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">APPLICATION INPUT</div><h2>Loan assessment</h2><p>Enter the applicant details below.</p></div>
+            <span class="step-badge">01 <span>/ 02</span></span>
+          </div>
+          <form id="loanForm">
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-number">A</span><div><b>Applicant profile</b><small>Personal and employment information</small></div></div>
+              <div class="field-grid">
+                <label class="field"><span>Applicant age <i>years</i></span><input name="person_age" type="number" min="19" max="59" value="25" required></label>
+                <label class="field"><span>Annual income <i>USD</i></span><input name="person_income" type="number" min="1" step="0.01" value="50000" required></label>
+                <label class="field"><span>Home ownership</span><select name="person_home_ownership"><option>RENT</option><option>MORTGAGE</option><option>OWN</option><option>OTHER</option></select></label>
+                <label class="field"><span>Employment length <i>years</i></span><input name="person_emp_length" type="number" min="0" max="60" step="0.1" value="3" required></label>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-number">B</span><div><b>Loan details</b><small>Purpose, amount and pricing</small></div></div>
+              <div class="field-grid">
+                <label class="field"><span>Loan intent</span><select name="loan_intent"><option>EDUCATION</option><option>DEBTCONSOLIDATION</option><option>HOMEIMPROVEMENT</option><option>MEDICAL</option><option>PERSONAL</option><option>VENTURE</option></select></label>
+                <label class="field"><span>Loan grade</span><select name="loan_grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+                <label class="field"><span>Loan amount <i>USD</i></span><input name="loan_amnt" type="number" min="1" step="0.01" value="10000" required></label>
+                <label class="field"><span>Interest rate <i>%</i></span><input name="loan_int_rate" type="number" min="0.01" max="40" step="0.01" value="10.5" required></label>
+                <label class="field"><span>Loan / annual income <i>0–1</i></span><input name="loan_percent_income" type="number" min="0" max="1" step="0.01" value="0.2" required><small class="field-hint">Example: 0.20 means 20% of annual income.</small></label>
+              </div>
+            </div>
+            <div class="form-section last-section">
+              <div class="form-section-title"><span class="section-number">C</span><div><b>Credit history</b><small>Previous repayment signals</small></div></div>
+              <div class="field-grid">
+                <label class="field"><span>Previous default on file</span><select name="cb_person_default_on_file"><option value="N">No</option><option value="Y">Yes</option></select></label>
+                <label class="field"><span>Credit history length <i>years</i></span><input name="cb_person_cred_hist_length" type="number" min="0" step="1" value="4" required></label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-ghost" type="button" id="resetBtn">Reset form</button>
+              <button class="button button-primary" type="submit" id="submitBtn"><span class="button-text">Run risk assessment</span><span class="button-arrow">↗</span><span class="button-spinner"></span></button>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+          </form>
+        </article>
+
+        <aside class="panel result-panel">
+          <div class="panel-heading result-heading"><div><div class="section-kicker">MODEL OUTPUT</div><h2>Risk overview</h2><p>Live prediction from your API.</p></div><span class="result-status" id="resultStatus">WAITING</span></div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-graphic"><div class="empty-ring"></div><div class="empty-center">◎</div><span class="float-chip chip-one">XGB × 5</span><span class="float-chip chip-two">P(default)</span></div>
+            <h3>Ready when you are.</h3><p>Complete the application and run an assessment to see the model's decision.</p>
+          </div>
+          <div class="result-content hidden" id="resultContent">
+            <div class="risk-banner" id="riskBanner"><div><span class="risk-caption">PREDICTED CLASS</span><h3 id="riskLabel">LOW RISK</h3><p id="riskDescription">Below the model threshold</p></div><div class="risk-icon" id="riskIcon">✓</div></div>
+            <div class="probability-block">
+              <div class="probability-top"><div><span class="section-kicker">DEFAULT PROBABILITY</span><div class="probability-value" id="probabilityValue">0.0<span>%</span></div></div><div class="threshold-note">THRESHOLD <b id="thresholdValue">50%</b></div></div>
+              <div class="probability-track"><span id="probabilityBar"></span><i id="thresholdMarker"></i></div>
+              <div class="track-labels"><span>0% · Lower probability</span><span>100% · Higher probability</span></div>
+            </div>
+            <div class="decision-row"><span>Model decision</span><b id="decisionValue">LOW RISK</b></div>
+            <div class="decision-row"><span>Threshold comparison</span><b id="comparisonValue">Below threshold</b></div>
+            <div class="result-disclaimer">This is a model estimate, not a lending decision or a guarantee of repayment.</div>
+            <button class="button button-outline full-button" id="reportBtn" type="button">Download assessment summary <span>↓</span></button>
+          </div>
+          <div class="result-footer"><span class="pulse"></span> <span id="resultFooterText">Awaiting applicant data</span><span class="footer-lock">SECURE SESSION</span></div>
+        </aside>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading history-heading"><div><div class="section-kicker">RECENT ACTIVITY</div><h2>Assessment history</h2><p>Recent predictions from this browser session.</p></div><button class="text-button" id="clearHistoryBtn">Clear history ↗</button></div>
+        <div class="history-table-wrap"><table><thead><tr><th>ASSESSMENT</th><th>APPLICANT</th><th>LOAN AMOUNT</th><th>DEFAULT PROBABILITY</th><th>MODEL RESULT</th><th>TIME</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="6">No assessments yet. Your results will appear here.</td></tr></tbody></table></div>
+      </section>
+      <footer class="footer"><span>© 2026 CREDENCE · CREDIT INTELLIGENCE</span><span>Powered by your calibrated XGBoost ensemble</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

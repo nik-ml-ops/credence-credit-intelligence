@@ -1,0 +1,40 @@
+{
+  "sklearn": "1.6.1",
+  "xgboost": "3.4.1",
+  "columns": [
+    "person_age",
+    "person_income",
+    "person_home_ownership",
+    "person_emp_length",
+    "loan_intent",
+    "loan_grade",
+    "loan_amnt",
+    "loan_int_rate",
+    "loan_percent_income",
+    "cb_person_default_on_file",
+    "cb_person_cred_hist_length"
+  ],
+  "folds": [
+    {
+      "a": -7.810235706749088,
+      "b": 4.455394284099929
+    },
+    {
+      "a": -7.475994459732321,
+      "b": 4.411962452197369
+    },
+    {
+      "a": -7.399269068088162,
+      "b": 4.240393635779461
+    },
+    {
+      "a": -7.497727281940486,
+      "b": 4.281391159256077
+    },
+    {
+      "a": -7.538014002914702,
+      "b": 4.4822247416088805
+    }
+  ],
+  "threshold": 0.5
+}
